@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Sérum GHK-CU — Pele Coreana por Dermo Club. Receba o primeiro sinal do lançamento em 30.07.">
+  <meta name="theme-color" content="#5C8FB4">
+  <title>Sérum GHK-CU | Pele Coreana por Dermo Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#cadastro" class="skip-link">Ir para cadastro</a>
+
+  <!-- SEÇÃO 1 — HERO SENSORIAL -->
+  <section id="hero" class="section hero" aria-label="Hero">
+    <div class="hero__gradient" aria-hidden="true"></div>
+    <canvas id="serum-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__drop" data-parallax="0.04"></div>
+      <div class="hero__glass-reflection"></div>
+      <div class="hero__dropper-tip"></div>
+      <div class="hero__gold-reflection"></div>
+      <div class="hero__seal">
+        <svg viewBox="0 0 120 120" class="hero__seal-svg">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="0.5"/>
+          <circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="0.3"/>
+          <g class="hero__molecule">
+            <circle cx="60" cy="50" r="4" fill="currentColor"/>
+            <circle cx="48" cy="62" r="3" fill="currentColor"/>
+            <circle cx="72" cy="62" r="3" fill="currentColor"/>
+            <line x1="60" y1="50" x2="48" y2="62" stroke="currentColor" stroke-width="0.5"/>
+            <line x1="60" y1="50" x2="72" y2="62" stroke="currentColor" stroke-width="0.5"/>
+            <line x1="48" y1="62" x2="72" y2="62" stroke="currentColor" stroke-width="0.5"/>
+          </g>
+        </svg>
+        <span class="hero__seal-text">CIÊNCIA</span>
+        <span class="hero__seal-text hero__seal-text--2">PELE</span>
+        <span class="hero__seal-text hero__seal-text--3">PERFORMANCE</span>
+      </div>
+    </div>
+
+    <div class="container hero__content">
+      <p class="eyebrow reveal">PELE COREANA<br>POR DERMO CLUB</p>
+      <h1 class="hero__headline reveal">
+        VOCÊ VAI COMEÇAR<br>
+        A RECONHECER<br>
+        <span class="text-ghk">ESTE AZUL.</span>
+      </h1>
+      <p class="hero__sub reveal">
+        Um novo código de cuidado está surgindo.<br>
+        Tecnologia, regeneração e performance em cada gota.
+      </p>
+      <a href="#cadastro" class="btn btn--primary reveal" data-sound="soft">
+        RECEBER O PRIMEIRO SINAL
+      </a>
+      <p class="hero__date reveal">LANÇAMENTO &bull; 30.07</p>
+    </div>
+
+    <button class="sound-toggle" id="sound-toggle" aria-label="Ativar sons sensoriais" title="Sons sensoriais">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <path class="sound-on" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+        <line class="sound-off" x1="23" y1="9" x2="17" y2="15"/>
+        <line class="sound-off" x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+    </button>
+  </section>
+
+  <!-- SEÇÃO 2 — O CÓDIGO -->
+  <section id="codigo" class="section codigo" aria-label="O Código GHK-CU">
+    <div class="codigo__molecules" aria-hidden="true">
+      <div class="molecule-line molecule-line--1"></div>
+      <div class="molecule-line molecule-line--2"></div>
+      <div class="molecule-circle molecule-circle--1"></div>
+      <div class="molecule-circle molecule-circle--2"></div>
+      <div class="molecule-circle molecule-circle--3"></div>
+    </div>
+    <div class="container codigo__inner">
+      <div class="codigo__text reveal">
+        <p class="eyebrow eyebrow--sm">UM NOVO CÓDIGO PARA A PELE.</p>
+        <h2 class="codigo__title" id="ghk-title" aria-label="GHK-CU">
+          <span class="ghk-letter" data-letter="G">G</span><span class="ghk-letter" data-letter="H">H</span><span class="ghk-letter" data-letter="K">K</span><span class="ghk-dash">-</span><span class="ghk-letter" data-letter="C">C</span><span class="ghk-letter" data-letter="U">U</span>
+        </h2>
+        <p class="codigo__body">
+          Inspirado nos avanços da biotecnologia aplicada ao cuidado facial, um novo ritual está prestes a tocar a sua pele.
+        </p>
+      </div>
+      <div class="codigo__visual reveal" aria-hidden="true">
+        <div class="codigo__serum-blob" data-parallax="0.025"></div>
+        <div class="codigo__molecule-3d">
+          <svg viewBox="0 0 200 200" class="molecule-svg">
+            <g class="molecule-group">
+              <circle cx="100" cy="80" r="8" fill="none" stroke="#86431E" stroke-width="0.8" opacity="0.6"/>
+              <circle cx="70" cy="120" r="6" fill="none" stroke="#86431E" stroke-width="0.6" opacity="0.5"/>
+              <circle cx="130" cy="120" r="6" fill="none" stroke="#86431E" stroke-width="0.6" opacity="0.5"/>
+              <circle cx="85" cy="150" r="5" fill="none" stroke="#C9A962" stroke-width="0.5" opacity="0.4"/>
+              <circle cx="115" cy="150" r="5" fill="none" stroke="#C9A962" stroke-width="0.5" opacity="0.4"/>
+              <line x1="100" y1="80" x2="70" y2="120" stroke="#86431E" stroke-width="0.5" opacity="0.4"/>
+              <line x1="100" y1="80" x2="130" y2="120" stroke="#86431E" stroke-width="0.5" opacity="0.4"/>
+              <line x1="70" y1="120" x2="85" y2="150" stroke="#86431E" stroke-width="0.4" opacity="0.3"/>
+              <line x1="130" y1="120" x2="115" y2="150" stroke="#86431E" stroke-width="0.4" opacity="0.3"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3 — EXPERIÊNCIA SENSORIAL -->
+  <section id="sensorial" class="section sensorial" aria-label="Experiência Sensorial">
+    <div class="sensorial__liquid" aria-hidden="true">
+      <div class="sensorial__wave sensorial__wave--1"></div>
+      <div class="sensorial__wave sensorial__wave--2"></div>
+      <div class="sensorial__wave sensorial__wave--3"></div>
+      <div class="sensorial__texture"></div>
+    </div>
+    <div class="container sensorial__content reveal">
+      <h2 class="sensorial__title">
+        TECNOLOGIA<br>
+        EM CADA GOTA.
+      </h2>
+      <p class="sensorial__sub">
+        Uma textura sensorial. Um complexo bio-regenerador. Uma nova experiência de cuidado.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 4 — PRIMEIROS SINAIS -->
+  <section id="sinais" class="section sinais" aria-label="Primeiros Sinais">
+    <div class="container">
+      <p class="eyebrow eyebrow--sm reveal">O QUE ESTÁ POR VIR.</p>
+      <div class="sinais__grid">
+        <article class="sinal reveal">
+          <div class="sinal__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="0.8"/>
+              <circle cx="24" cy="24" r="4" fill="currentColor" opacity="0.3"/>
+              <circle cx="24" cy="16" r="2" fill="currentColor"/>
+              <circle cx="18" cy="28" r="2" fill="currentColor"/>
+              <circle cx="30" cy="28" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="sinal__number">01</span>
+          <h3 class="sinal__title">REGENERAÇÃO</h3>
+          <p class="sinal__text">Uma abordagem inspirada em biotecnologia e cuidado avançado.</p>
+        </article>
+        <article class="sinal reveal">
+          <div class="sinal__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="10" y="30" width="6" height="10" stroke="currentColor" stroke-width="0.8"/>
+              <rect x="20" y="22" width="6" height="18" stroke="currentColor" stroke-width="0.8"/>
+              <rect x="30" y="14" width="6" height="26" stroke="currentColor" stroke-width="0.8"/>
+            </svg>
+          </div>
+          <span class="sinal__number">02</span>
+          <h3 class="sinal__title">PERFORMANCE</h3>
+          <p class="sinal__text">Uma fórmula desenvolvida para integrar tecnologia e ritual.</p>
+        </article>
+        <article class="sinal reveal">
+          <div class="sinal__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 8 C24 8 14 20 14 28 C14 34 18 38 24 38 C30 38 34 34 34 28 C34 20 24 8 24 8Z" stroke="currentColor" stroke-width="0.8"/>
+              <line x1="24" y1="38" x2="24" y2="42" stroke="currentColor" stroke-width="0.8"/>
+            </svg>
+          </div>
+          <span class="sinal__number">03</span>
+          <h3 class="sinal__title">SOFISTICAÇÃO</h3>
+          <p class="sinal__text">Textura, experiência e design pensados em cada detalhe.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 5 — CONTAGEM REGRESSIVA -->
+  <section id="countdown" class="section countdown" aria-label="Contagem Regressiva">
+    <div class="countdown__glow" aria-hidden="true"></div>
+    <div class="container countdown__inner reveal">
+      <p class="eyebrow eyebrow--sm">O SINAL SERÁ REVELADO EM</p>
+      <div class="countdown__timer" id="countdown-timer" role="timer" aria-live="polite">
+        <div class="countdown__unit">
+          <span class="countdown__number" id="days">00</span>
+          <span class="countdown__label">DIAS</span>
+        </div>
+        <div class="countdown__separator" aria-hidden="true">:</div>
+        <div class="countdown__unit">
+          <span class="countdown__number" id="hours">00</span>
+          <span class="countdown__label">HORAS</span>
+        </div>
+        <div class="countdown__separator" aria-hidden="true">:</div>
+        <div class="countdown__unit">
+          <span class="countdown__number" id="minutes">00</span>
+          <span class="countdown__label">MINUTOS</span>
+        </div>
+      </div>
+      <p class="countdown__date">30.07</p>
+      <p class="countdown__tagline">MARQUE ESTA DATA. ALGO NOVO. ALGO INTELIGENTE. ALGO PARA VOCÊ.</p>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 6 — LISTA DE ACESSO ANTECIPADO -->
+  <section id="cadastro" class="section cadastro" aria-label="Cadastro">
+    <div class="cadastro__gradient" aria-hidden="true"></div>
+    <div class="cadastro__drop-accent" aria-hidden="true"></div>
+
+    <div class="container cadastro__inner">
+      <div class="cadastro__info reveal">
+        <h2 class="cadastro__title">RECEBA O PRIMEIRO SINAL.</h2>
+        <p class="cadastro__desc">
+          Cadastre-se para receber o acesso antecipado ao lançamento do Sérum GHK-CU — Pele Coreana por Dermo Club.
+        </p>
+        <ul class="cadastro__benefits">
+          <li>
+            <span class="benefit__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+            </span>
+            <span>Acesso antecipado</span>
+          </li>
+          <li>
+            <span class="benefit__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2L15 8H21L16.5 12L18 20L12 16L6 20L7.5 12L3 8H9Z"/></svg>
+            </span>
+            <span>Conteúdo exclusivo</span>
+          </li>
+          <li>
+            <span class="benefit__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            </span>
+            <span>Lembrete do lançamento</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="cadastro__form-wrap reveal">
+        <form id="lead-form" class="form" novalidate>
+          <div class="form__group">
+            <label for="nome" class="form__label">Primeiro nome</label>
+            <input type="text" id="nome" name="nome" class="form__input" required autocomplete="given-name" placeholder="Seu primeiro nome">
+            <span class="form__error" id="nome-error"></span>
+          </div>
+          <div class="form__group">
+            <label for="whatsapp" class="form__label">WhatsApp</label>
+            <input type="tel" id="whatsapp" name="whatsapp" class="form__input" required autocomplete="tel" placeholder="+55 (11) 99999-9999">
+            <span class="form__error" id="whatsapp-error"></span>
+          </div>
+          <div class="form__group">
+            <label for="email" class="form__label">E-mail <span class="form__optional">(opcional)</span></label>
+            <input type="email" id="email" name="email" class="form__input" autocomplete="email" placeholder="seu@email.com">
+          </div>
+          <label class="form__checkbox">
+            <input type="checkbox" id="consent" name="consent" required>
+            <span class="form__checkbox-box"></span>
+            <span class="form__checkbox-text">Aceito receber comunicações da Dermo Club sobre este lançamento.</span>
+          </label>
+          <span class="form__error" id="consent-error"></span>
+          <button type="submit" class="btn btn--primary btn--full" data-sound="signal">
+            QUERO RECEBER O SINAL
+          </button>
+          <p class="form__trust">
+            Você receberá novidades e informações sobre o lançamento. Seus dados serão tratados com segurança e não serão compartilhados com terceiros.
+          </p>
+        </form>
+
+        <div id="success-state" class="success" hidden>
+          <div class="success__wave" aria-hidden="true"></div>
+          <h3 class="success__title">SINAL RECEBIDO.</h3>
+          <p class="success__text">
+            Você agora faz parte da primeira revelação de Pele Coreana por Dermo Club.
+          </p>
+          <p class="success__date">30.07</p>
+          <p class="success__whatsapp-note">Redirecionando para o WhatsApp…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo-text">DERMO CLUB</span>
+        <div class="footer__logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="0.6"/>
+            <circle cx="20" cy="20" r="6" fill="none" stroke="currentColor" stroke-width="0.4"/>
+            <circle cx="20" cy="20" r="2" fill="currentColor" opacity="0.5"/>
+          </svg>
+        </div>
+        <span class="footer__logo-text">PELE COREANA</span>
+      </div>
+      <p class="footer__tagline">O FUTURO TOCA A PELE.</p>
+      <nav class="footer__nav" aria-label="Links do rodapé">
+        <a href="#" class="footer__link">Política de Privacidade</a>
+        <a href="#" class="footer__link">Termos de Uso</a>
+        <a href="https://instagram.com/dermoclub" target="_blank" rel="noopener noreferrer" class="footer__link">Instagram</a>
+      </nav>
+      <p class="footer__disclaimer">
+        As imagens são ilustrativas. Benefícios, modo de uso e informações completas serão apresentados no lançamento oficial.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
