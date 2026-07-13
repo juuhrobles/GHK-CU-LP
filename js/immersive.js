@@ -34,16 +34,16 @@
   function gelMaterial(color = COLORS.nevoa) {
     return new THREE.MeshPhysicalMaterial({
       color,
-      metalness: 0.05,
-      roughness: 0.15,
-      transmission: 0.6,
-      thickness: 1.2,
-      ior: 1.4,
-      clearcoat: 1,
-      clearcoatRoughness: 0.1,
-      envMapIntensity: 0.8,
+      metalness: 0,
+      roughness: 0.32,
+      transmission: 0.22,
+      thickness: 0.9,
+      ior: 1.33,
+      clearcoat: 0.5,
+      clearcoatRoughness: 0.35,
+      envMapIntensity: 0.5,
       transparent: true,
-      opacity: 0.92
+      opacity: 0.96
     });
   }
 
@@ -74,71 +74,56 @@
     const group = new THREE.Group();
     scene.add(group);
 
-    // Gota principal — icosaedro deformado
-    const dropGeo = new THREE.IcosahedronGeometry(1, isMobile ? 3 : 5);
+    // Gota principal — esfera suave deformada em teardrop
+    const dropGeo = new THREE.SphereGeometry(1, 64, 64);
     const pos = dropGeo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-      const stretch = 1 + y * 0.55;
-      const pinch = 1 - Math.abs(y) * 0.15;
-      pos.setXYZ(i, x * pinch * 0.7, y * stretch * 1.1, z * pinch * 0.7);
+      const t = (y + 1) / 2; // 0 (bottom) → 1 (top)
+      const stretch = 1 + Math.pow(t, 1.6) * 0.5;
+      const pinch = 1 - Math.pow(t, 2.2) * 0.35;
+      pos.setXYZ(i, x * pinch * 0.72, y * stretch * 1.05, z * pinch * 0.72);
     }
     dropGeo.computeVertexNormals();
 
     const drop = new THREE.Mesh(dropGeo, gelMaterial());
-    drop.position.set(0.3, -0.1, 0);
+    drop.position.set(0.25, -0.05, 0);
     group.add(drop);
 
     // Gota pendente (trail)
-    const trailGeo = new THREE.SphereGeometry(0.18, 16, 16);
+    const trailGeo = new THREE.SphereGeometry(0.15, 32, 32);
     const trail = new THREE.Mesh(trailGeo, gelMaterial(COLORS.nevoaLight));
-    trail.position.set(0.55, 1.1, 0.1);
-    trail.scale.set(0.6, 1.4, 0.6);
+    trail.position.set(0.4, 0.95, 0.15);
+    trail.scale.set(0.6, 1.3, 0.6);
     group.add(trail);
 
-    // Frasco abstrato (vidro)
-    const bottleGeo = new THREE.CylinderGeometry(0.35, 0.4, 1.6, 32, 1, true);
-    const bottleMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      metalness: 0,
-      roughness: 0.05,
-      transmission: 0.95,
-      thickness: 0.3,
-      transparent: true,
-      opacity: 0.25,
-      side: THREE.DoubleSide
-    });
-    const bottle = new THREE.Mesh(bottleGeo, bottleMat);
-    bottle.position.set(0.8, 0.5, -0.5);
-    group.add(bottle);
-
     // Anel dourado
-    const ringGeo = new THREE.TorusGeometry(0.32, 0.025, 8, 32);
+    const ringGeo = new THREE.TorusGeometry(0.3, 0.02, 12, 40);
     const ringMat = new THREE.MeshStandardMaterial({
       color: COLORS.gold,
-      metalness: 0.9,
-      roughness: 0.2
+      metalness: 0.7,
+      roughness: 0.3
     });
     const ring = new THREE.Mesh(ringGeo, ringMat);
-    ring.position.set(0.8, 1.25, -0.5);
+    ring.position.set(0.65, 1.05, -0.4);
     ring.rotation.x = Math.PI / 2;
     group.add(ring);
 
     // Conta-gotas
-    const dropperGeo = new THREE.CylinderGeometry(0.04, 0.06, 0.5, 12);
-    const dropperMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+    const dropperGeo = new THREE.CylinderGeometry(0.035, 0.05, 0.42, 16);
+    const dropperMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 });
     const dropper = new THREE.Mesh(dropperGeo, dropperMat);
-    dropper.position.set(0.8, 1.7, -0.5);
+    dropper.position.set(0.65, 1.42, -0.4);
     group.add(dropper);
 
     // Partículas de luz
-    const particleCount = isMobile ? 30 : 60;
+    const particleCount = isMobile ? 20 : 45;
     const particleGeo = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount * 3; i += 3) {
-      positions[i] = (Math.random() - 0.5) * 4;
-      positions[i + 1] = (Math.random() - 0.5) * 4;
-      positions[i + 2] = (Math.random() - 0.5) * 2;
+      positions[i] = (Math.random() - 0.5) * 3;
+      positions[i + 1] = (Math.random() - 0.5) * 3;
+      positions[i + 2] = (Math.random() - 0.5) * 1.5;
     }
     particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const particleMat = new THREE.PointsMaterial({
@@ -176,10 +161,10 @@
 
       drop.rotation.y = time * 0.3 + mouseX * 0.3;
       drop.rotation.x = Math.sin(time) * 0.08 + mouseY * 0.15;
-      drop.position.y = -0.1 + Math.sin(time * 1.2) * 0.06;
+      drop.position.y = -0.05 + Math.sin(time * 1.2) * 0.05;
 
-      trail.position.y = 1.1 + Math.sin(time * 2) * 0.04;
-      trail.scale.y = 1.4 + Math.sin(time * 1.5) * 0.1;
+      trail.position.y = 0.95 + Math.sin(time * 2) * 0.04;
+      trail.scale.y = 1.3 + Math.sin(time * 1.5) * 0.08;
 
       group.rotation.y = mouseX * 0.2 + scrollRot;
       group.rotation.x = mouseY * 0.08;
@@ -235,32 +220,40 @@
     ];
     const bonds = [[0,1],[0,2],[0,5],[1,3],[2,4],[1,2],[3,4]];
 
-    const atomGeo = new THREE.SphereGeometry(0.18, 16, 16);
-    const atomMat = new THREE.MeshPhysicalMaterial({
+    const atomGeo = new THREE.SphereGeometry(0.06, 20, 20);
+    const atomMat = new THREE.MeshBasicMaterial({
       color: COLORS.terracota,
-      metalness: 0.3,
-      roughness: 0.4,
       transparent: true,
-      opacity: 0.7
+      opacity: 0.55
     });
-    const goldMat = new THREE.MeshPhysicalMaterial({
+    const goldMat = new THREE.MeshBasicMaterial({
       color: COLORS.gold,
-      metalness: 0.6,
-      roughness: 0.3,
       transparent: true,
-      opacity: 0.5
+      opacity: 0.45
     });
 
     atomPositions.forEach((pos, i) => {
       const atom = new THREE.Mesh(atomGeo, i % 2 === 0 ? atomMat : goldMat);
       atom.position.set(...pos);
       molGroup.add(atom);
+
+      // halo fino em torno do átomo (efeito line-art)
+      const haloGeo = new THREE.RingGeometry(0.09, 0.1, 24);
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: i % 2 === 0 ? COLORS.terracota : COLORS.gold,
+        transparent: true,
+        opacity: 0.3,
+        side: THREE.DoubleSide
+      });
+      const halo = new THREE.Mesh(haloGeo, haloMat);
+      halo.position.set(...pos);
+      molGroup.add(halo);
     });
 
     const bondMat = new THREE.MeshBasicMaterial({
       color: COLORS.terracota,
       transparent: true,
-      opacity: 0.25
+      opacity: 0.18
     });
 
     bonds.forEach(([a, b]) => {
@@ -268,19 +261,19 @@
       const end = new THREE.Vector3(...atomPositions[b]);
       const dir = new THREE.Vector3().subVectors(end, start);
       const len = dir.length();
-      const bondGeo = new THREE.CylinderGeometry(0.015, 0.015, len, 6);
+      const bondGeo = new THREE.CylinderGeometry(0.006, 0.006, len, 6);
       const bond = new THREE.Mesh(bondGeo, bondMat);
       bond.position.copy(start).add(end).multiplyScalar(0.5);
       bond.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
       molGroup.add(bond);
     });
 
-    // Anel orbital
-    const orbitGeo = new THREE.TorusGeometry(1.4, 0.008, 8, 64);
+    // Anel orbital fino
+    const orbitGeo = new THREE.TorusGeometry(1.3, 0.004, 8, 64);
     const orbitMat = new THREE.MeshBasicMaterial({
       color: COLORS.gold,
       transparent: true,
-      opacity: 0.2
+      opacity: 0.15
     });
     const orbit = new THREE.Mesh(orbitGeo, orbitMat);
     orbit.rotation.x = Math.PI / 3;
@@ -360,32 +353,32 @@
 
         float fbm(vec2 p) {
           float v = 0.0;
-          float a = 0.5;
-          for (int i = 0; i < 5; i++) {
+          float a = 0.55;
+          for (int i = 0; i < 4; i++) {
             v += a * noise(p);
-            p *= 2.0;
-            a *= 0.5;
+            p *= 1.9;
+            a *= 0.55;
           }
           return v;
         }
 
         void main() {
           vec2 uv = vUv;
-          vec2 p = uv * 3.0 + vec2(uTime * 0.08, uScroll * 0.5);
+          vec2 p = uv * 2.2 + vec2(uTime * 0.035, uScroll * 0.3);
 
-          float n1 = fbm(p + vec2(uTime * 0.05, 0.0));
-          float n2 = fbm(p * 1.5 + vec2(0.0, uTime * 0.03));
-          float wave = sin(uv.x * 8.0 + uTime * 0.5 + n1 * 3.0) * 0.04;
-          wave += sin(uv.y * 6.0 - uTime * 0.3 + n2 * 2.0) * 0.03;
+          float n1 = fbm(p + vec2(uTime * 0.02, 0.0));
+          float n2 = fbm(p * 1.3 + vec2(0.0, uTime * 0.015));
+          float wave = sin(uv.x * 5.0 + uTime * 0.2 + n1 * 2.0) * 0.02;
+          wave += sin(uv.y * 4.0 - uTime * 0.12 + n2 * 1.5) * 0.015;
 
-          float depth = n1 * 0.6 + n2 * 0.4 + wave;
-          vec3 col = mix(uColor2, uColor1, depth);
-          col = mix(col, uColor3, smoothstep(0.5, 0.9, depth) * 0.4);
+          float depth = n1 * 0.55 + n2 * 0.45 + wave;
+          vec3 col = mix(uColor2, uColor1, smoothstep(0.15, 0.85, depth));
+          col = mix(col, uColor3, smoothstep(0.6, 0.95, depth) * 0.3);
 
-          float highlight = pow(smoothstep(0.55, 0.75, n2), 3.0) * 0.35;
+          float highlight = pow(smoothstep(0.6, 0.8, n2), 4.0) * 0.22;
           col += vec3(highlight);
 
-          float vignette = 1.0 - length(uv - 0.5) * 0.6;
+          float vignette = 1.0 - length(uv - 0.5) * 0.5;
           col *= vignette;
 
           gl_FragColor = vec4(col, 1.0);
