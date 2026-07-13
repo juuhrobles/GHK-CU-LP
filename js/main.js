@@ -25,9 +25,7 @@
 
   /* Hero immediate reveal */
   const heroReveals = document.querySelectorAll('.hero .reveal');
-  setTimeout(() => {
-    heroReveals.forEach((el) => el.classList.add('visible'));
-  }, 200);
+  setTimeout(() => heroReveals.forEach((el) => el.classList.add('visible')), 200);
 
   /* ── GHK-CU Letter Animation ── */
   const ghkTitle = document.getElementById('ghk-title');
@@ -91,105 +89,6 @@
 
   updateCountdown();
   setInterval(updateCountdown, 30000);
-
-  /* ── Serum Canvas Animation ── */
-  const canvas = document.getElementById('serum-canvas');
-  if (canvas) {
-    const ctx = canvas.getContext('2d');
-    let animId;
-    let scrollY = 0;
-
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      canvas.style.width = rect.width + 'px';
-      canvas.style.height = rect.height + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    const blobs = [];
-    const blobCount = window.innerWidth < 768 ? 4 : 6;
-
-    for (let i = 0; i < blobCount; i++) {
-      blobs.push({
-        x: Math.random(),
-        y: Math.random(),
-        r: 0.08 + Math.random() * 0.12,
-        speed: 0.00015 + Math.random() * 0.0002,
-        phase: Math.random() * Math.PI * 2,
-        opacity: 0.04 + Math.random() * 0.06
-      });
-    }
-
-    let time = 0;
-
-    function drawSerum() {
-      const w = canvas.width / (window.devicePixelRatio || 1);
-      const h = canvas.height / (window.devicePixelRatio || 1);
-      ctx.clearRect(0, 0, w, h);
-
-      time += 1;
-      const parallax = scrollY * 0.0003;
-
-      blobs.forEach((blob, i) => {
-        const bx = (blob.x + Math.sin(time * blob.speed * 100 + blob.phase) * 0.05) * w;
-        const by = (blob.y + Math.cos(time * blob.speed * 80 + blob.phase) * 0.04 + parallax) * h;
-        const br = blob.r * Math.min(w, h);
-
-        const gradient = ctx.createRadialGradient(bx, by, 0, bx, by, br);
-        gradient.addColorStop(0, `rgba(168, 216, 240, ${blob.opacity * 1.5})`);
-        gradient.addColorStop(0.4, `rgba(136, 198, 233, ${blob.opacity})`);
-        gradient.addColorStop(1, 'rgba(136, 198, 233, 0)');
-
-        ctx.beginPath();
-        ctx.arc(bx, by, br, 0, Math.PI * 2);
-        ctx.fillStyle = gradient;
-        ctx.fill();
-      });
-
-      animId = requestAnimationFrame(drawSerum);
-    }
-
-    resizeCanvas();
-    drawSerum();
-
-    window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('scroll', () => {
-      scrollY = window.scrollY;
-    }, { passive: true });
-
-    const heroObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) {
-          cancelAnimationFrame(animId);
-        } else {
-          drawSerum();
-        }
-      },
-      { threshold: 0 }
-    );
-    heroObserver.observe(canvas.parentElement);
-  }
-
-  /* ── Parallax on scroll ── */
-  const parallaxEls = document.querySelectorAll('[data-parallax]');
-  let ticking = false;
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        const scroll = window.scrollY;
-        parallaxEls.forEach((el) => {
-          const speed = parseFloat(el.dataset.parallax) || 0.03;
-          el.style.transform = `translateY(${scroll * speed}px)`;
-        });
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
 
   /* ── Sound Engine ── */
   let audioCtx = null;
@@ -374,10 +273,6 @@
       form.hidden = true;
       successState.hidden = false;
 
-      if (window.GHKImmersive && window.GHKImmersive.initSuccessLiquid) {
-        setTimeout(() => window.GHKImmersive.initSuccessLiquid(), 100);
-      }
-
       const message = buildWhatsAppMessage(nome, whatsapp, email);
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
@@ -411,75 +306,12 @@
     }, { passive: true });
   }
 
-  /* ── Custom cursor (desktop) ── */
-  const cursorGlow = document.getElementById('cursor-glow');
-  const cursorDrop = document.getElementById('cursor-drop');
-  const isTouch = 'ontouchstart' in window || window.innerWidth < 768;
-
-  if (!isTouch && cursorGlow && cursorDrop && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.body.classList.add('has-custom-cursor');
-
-    let cx = 0, cy = 0;
-    let gx = 0, gy = 0;
-
-    window.addEventListener('mousemove', (e) => {
-      cx = e.clientX;
-      cy = e.clientY;
-      cursorDrop.style.left = cx + 'px';
-      cursorDrop.style.top = cy + 'px';
-    }, { passive: true });
-
-    function animateCursor() {
-      gx += (cx - gx) * 0.08;
-      gy += (cy - gy) * 0.08;
-      cursorGlow.style.left = gx + 'px';
-      cursorGlow.style.top = gy + 'px';
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
-    document.querySelectorAll('a, button, .form__input, [data-tilt]').forEach((el) => {
-      el.addEventListener('mouseenter', () => cursorDrop.classList.add('is-hovering'));
-      el.addEventListener('mouseleave', () => cursorDrop.classList.remove('is-hovering'));
-    });
-  }
-
-  /* ── Magnetic buttons ── */
-  document.querySelectorAll('.btn--magnetic').forEach((btn) => {
-    if (isTouch) return;
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${x * 0.15}px, ${y * 0.2}px)`;
-    });
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = '';
-    });
-  });
-
-  /* ── Card tilt ── */
-  document.querySelectorAll('[data-tilt]').forEach((card) => {
-    if (isTouch) return;
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(600px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-
   /* ── Section fade on scroll ── */
   const sections = document.querySelectorAll('.section');
   const sectionObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-active');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('is-active');
       });
     },
     { threshold: 0.2 }

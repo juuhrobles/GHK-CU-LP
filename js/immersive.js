@@ -563,15 +563,9 @@
 
   /* ── Init all ── */
   function init() {
-    initHero3D();
     initMolecule3D();
     initLiquidCanvas('liquid-bg', { onScroll: true });
     initCadastroDrop();
-    initCountdown3D();
-
-    window.GHKImmersive = {
-      initSuccessLiquid: () => initLiquidCanvas('success-liquid', { onScroll: false })
-    };
   }
 
   if (document.readyState === 'loading') {
