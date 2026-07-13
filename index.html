@@ -8,19 +8,25 @@
   <title>Sérum GHK-CU | Pele Coreana por Dermo Club</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scroll-progress"></div></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-drop" id="cursor-drop" aria-hidden="true"></div>
+
   <a href="#cadastro" class="skip-link">Ir para cadastro</a>
 
   <!-- SEÇÃO 1 — HERO SENSORIAL -->
   <section id="hero" class="section hero" aria-label="Hero">
-    <div class="hero__gradient" aria-hidden="true"></div>
+    <div class="hero__ambient" aria-hidden="true"></div>
     <canvas id="serum-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+    <div id="hero-3d" class="hero__3d" aria-hidden="true"></div>
 
     <div class="hero__visual" aria-hidden="true">
-      <div class="hero__drop" data-parallax="0.04"></div>
+      <div class="hero__serum-trail"></div>
       <div class="hero__glass-reflection"></div>
       <div class="hero__dropper-tip"></div>
       <div class="hero__gold-reflection"></div>
@@ -46,18 +52,23 @@
     <div class="container hero__content">
       <p class="eyebrow reveal">PELE COREANA<br>POR DERMO CLUB</p>
       <h1 class="hero__headline reveal">
-        VOCÊ VAI COMEÇAR<br>
-        A RECONHECER<br>
-        <span class="text-ghk">ESTE AZUL.</span>
+        <span class="headline-line">VOCÊ VAI COMEÇAR</span>
+        <span class="headline-line">A RECONHECER</span>
+        <span class="headline-line headline-line--accent text-ghk">ESTE AZUL.</span>
       </h1>
       <p class="hero__sub reveal">
         Um novo código de cuidado está surgindo.<br>
         Tecnologia, regeneração e performance em cada gota.
       </p>
-      <a href="#cadastro" class="btn btn--primary reveal" data-sound="soft">
-        RECEBER O PRIMEIRO SINAL
+      <a href="#cadastro" class="btn btn--primary btn--magnetic reveal" data-sound="soft">
+        <span class="btn__text">RECEBER O PRIMEIRO SINAL</span>
+        <span class="btn__shimmer" aria-hidden="true"></span>
       </a>
       <p class="hero__date reveal">LANÇAMENTO &bull; 30.07</p>
+    </div>
+
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <span class="hero__scroll-line"></span>
     </div>
 
     <button class="sound-toggle" id="sound-toggle" aria-label="Ativar sons sensoriais" title="Sons sensoriais">
@@ -72,6 +83,7 @@
 
   <!-- SEÇÃO 2 — O CÓDIGO -->
   <section id="codigo" class="section codigo" aria-label="O Código GHK-CU">
+    <div class="codigo__ambient" aria-hidden="true"></div>
     <div class="codigo__molecules" aria-hidden="true">
       <div class="molecule-line molecule-line--1"></div>
       <div class="molecule-line molecule-line--2"></div>
@@ -90,21 +102,14 @@
         </p>
       </div>
       <div class="codigo__visual reveal" aria-hidden="true">
-        <div class="codigo__serum-blob" data-parallax="0.025"></div>
-        <div class="codigo__molecule-3d">
-          <svg viewBox="0 0 200 200" class="molecule-svg">
-            <g class="molecule-group">
-              <circle cx="100" cy="80" r="8" fill="none" stroke="#86431E" stroke-width="0.8" opacity="0.6"/>
-              <circle cx="70" cy="120" r="6" fill="none" stroke="#86431E" stroke-width="0.6" opacity="0.5"/>
-              <circle cx="130" cy="120" r="6" fill="none" stroke="#86431E" stroke-width="0.6" opacity="0.5"/>
-              <circle cx="85" cy="150" r="5" fill="none" stroke="#C9A962" stroke-width="0.5" opacity="0.4"/>
-              <circle cx="115" cy="150" r="5" fill="none" stroke="#C9A962" stroke-width="0.5" opacity="0.4"/>
-              <line x1="100" y1="80" x2="70" y2="120" stroke="#86431E" stroke-width="0.5" opacity="0.4"/>
-              <line x1="100" y1="80" x2="130" y2="120" stroke="#86431E" stroke-width="0.5" opacity="0.4"/>
-              <line x1="70" y1="120" x2="85" y2="150" stroke="#86431E" stroke-width="0.4" opacity="0.3"/>
-              <line x1="130" y1="120" x2="115" y2="150" stroke="#86431E" stroke-width="0.4" opacity="0.3"/>
-            </g>
-          </svg>
+        <div id="molecule-3d" class="molecule-3d-canvas"></div>
+        <div class="codigo__serum-jar">
+          <div class="codigo__jar-glass"></div>
+          <div class="codigo__jar-liquid"></div>
+          <div class="codigo__jar-bubbles">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="codigo__jar-highlight"></div>
         </div>
       </div>
     </div>
@@ -112,13 +117,10 @@
 
   <!-- SEÇÃO 3 — EXPERIÊNCIA SENSORIAL -->
   <section id="sensorial" class="section sensorial" aria-label="Experiência Sensorial">
-    <div class="sensorial__liquid" aria-hidden="true">
-      <div class="sensorial__wave sensorial__wave--1"></div>
-      <div class="sensorial__wave sensorial__wave--2"></div>
-      <div class="sensorial__wave sensorial__wave--3"></div>
-      <div class="sensorial__texture"></div>
-    </div>
+    <canvas id="liquid-bg" class="sensorial__webgl" aria-hidden="true"></canvas>
+    <div class="sensorial__overlay" aria-hidden="true"></div>
     <div class="container sensorial__content reveal">
+      <p class="eyebrow eyebrow--light">EXPERIÊNCIA SENSORIAL</p>
       <h2 class="sensorial__title">
         TECNOLOGIA<br>
         EM CADA GOTA.
@@ -134,7 +136,7 @@
     <div class="container">
       <p class="eyebrow eyebrow--sm reveal">O QUE ESTÁ POR VIR.</p>
       <div class="sinais__grid">
-        <article class="sinal reveal">
+        <article class="sinal reveal" data-tilt>
           <div class="sinal__icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" fill="none">
               <circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="0.8"/>
@@ -148,7 +150,7 @@
           <h3 class="sinal__title">REGENERAÇÃO</h3>
           <p class="sinal__text">Uma abordagem inspirada em biotecnologia e cuidado avançado.</p>
         </article>
-        <article class="sinal reveal">
+        <article class="sinal reveal" data-tilt>
           <div class="sinal__icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" fill="none">
               <rect x="10" y="30" width="6" height="10" stroke="currentColor" stroke-width="0.8"/>
@@ -160,7 +162,7 @@
           <h3 class="sinal__title">PERFORMANCE</h3>
           <p class="sinal__text">Uma fórmula desenvolvida para integrar tecnologia e ritual.</p>
         </article>
-        <article class="sinal reveal">
+        <article class="sinal reveal" data-tilt>
           <div class="sinal__icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" fill="none">
               <path d="M24 8 C24 8 14 20 14 28 C14 34 18 38 24 38 C30 38 34 34 34 28 C34 20 24 8 24 8Z" stroke="currentColor" stroke-width="0.8"/>
@@ -177,6 +179,7 @@
 
   <!-- SEÇÃO 5 — CONTAGEM REGRESSIVA -->
   <section id="countdown" class="section countdown" aria-label="Contagem Regressiva">
+    <div id="countdown-3d" class="countdown__3d" aria-hidden="true"></div>
     <div class="countdown__glow" aria-hidden="true"></div>
     <div class="container countdown__inner reveal">
       <p class="eyebrow eyebrow--sm">O SINAL SERÁ REVELADO EM</p>
@@ -196,7 +199,7 @@
           <span class="countdown__label">MINUTOS</span>
         </div>
       </div>
-      <p class="countdown__date">30.07</p>
+      <p class="countdown__date" data-text="30.07">30.07</p>
       <p class="countdown__tagline">MARQUE ESTA DATA. ALGO NOVO. ALGO INTELIGENTE. ALGO PARA VOCÊ.</p>
     </div>
   </section>
@@ -204,7 +207,7 @@
   <!-- SEÇÃO 6 — LISTA DE ACESSO ANTECIPADO -->
   <section id="cadastro" class="section cadastro" aria-label="Cadastro">
     <div class="cadastro__gradient" aria-hidden="true"></div>
-    <div class="cadastro__drop-accent" aria-hidden="true"></div>
+    <div id="cadastro-drop-3d" class="cadastro__drop-3d" aria-hidden="true"></div>
 
     <div class="container cadastro__inner">
       <div class="cadastro__info reveal">
@@ -256,8 +259,9 @@
             <span class="form__checkbox-text">Aceito receber comunicações da Dermo Club sobre este lançamento.</span>
           </label>
           <span class="form__error" id="consent-error"></span>
-          <button type="submit" class="btn btn--primary btn--full" data-sound="signal">
-            QUERO RECEBER O SINAL
+          <button type="submit" class="btn btn--primary btn--full btn--magnetic" data-sound="signal">
+            <span class="btn__text">QUERO RECEBER O SINAL</span>
+            <span class="btn__shimmer" aria-hidden="true"></span>
           </button>
           <p class="form__trust">
             Você receberá novidades e informações sobre o lançamento. Seus dados serão tratados com segurança e não serão compartilhados com terceiros.
@@ -265,7 +269,7 @@
         </form>
 
         <div id="success-state" class="success" hidden>
-          <div class="success__wave" aria-hidden="true"></div>
+          <canvas id="success-liquid" class="success__liquid-canvas" aria-hidden="true"></canvas>
           <h3 class="success__title">SINAL RECEBIDO.</h3>
           <p class="success__text">
             Você agora faz parte da primeira revelação de Pele Coreana por Dermo Club.
@@ -303,6 +307,8 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/immersive.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

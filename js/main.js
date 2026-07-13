@@ -54,6 +54,8 @@
   const hoursEl = document.getElementById('hours');
   const minutesEl = document.getElementById('minutes');
 
+  let prevCountdown = '';
+
   function updateCountdown() {
     const now = new Date();
     const diff = LAUNCH_DATE - now;
@@ -69,9 +71,22 @@
     const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
 
-    daysEl.textContent = String(days).padStart(2, '0');
-    hoursEl.textContent = String(hours).padStart(2, '0');
-    minutesEl.textContent = String(minutes).padStart(2, '0');
+    const d = String(days).padStart(2, '0');
+    const h = String(hours).padStart(2, '0');
+    const m = String(minutes).padStart(2, '0');
+
+    const current = d + h + m;
+    if (current !== prevCountdown) {
+      [daysEl, hoursEl, minutesEl].forEach((el) => {
+        el.classList.add('is-updating');
+        setTimeout(() => el.classList.remove('is-updating'), 600);
+      });
+      prevCountdown = current;
+    }
+
+    daysEl.textContent = d;
+    hoursEl.textContent = h;
+    minutesEl.textContent = m;
   }
 
   updateCountdown();
@@ -359,6 +374,10 @@
       form.hidden = true;
       successState.hidden = false;
 
+      if (window.GHKImmersive && window.GHKImmersive.initSuccessLiquid) {
+        setTimeout(() => window.GHKImmersive.initSuccessLiquid(), 100);
+      }
+
       const message = buildWhatsAppMessage(nome, whatsapp, email);
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
@@ -380,5 +399,91 @@
       }
     });
   });
+
+  /* ── Scroll progress ── */
+  const progressBar = document.getElementById('scroll-progress');
+  if (progressBar) {
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + '%';
+    }, { passive: true });
+  }
+
+  /* ── Custom cursor (desktop) ── */
+  const cursorGlow = document.getElementById('cursor-glow');
+  const cursorDrop = document.getElementById('cursor-drop');
+  const isTouch = 'ontouchstart' in window || window.innerWidth < 768;
+
+  if (!isTouch && cursorGlow && cursorDrop && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.body.classList.add('has-custom-cursor');
+
+    let cx = 0, cy = 0;
+    let gx = 0, gy = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      cx = e.clientX;
+      cy = e.clientY;
+      cursorDrop.style.left = cx + 'px';
+      cursorDrop.style.top = cy + 'px';
+    }, { passive: true });
+
+    function animateCursor() {
+      gx += (cx - gx) * 0.08;
+      gy += (cy - gy) * 0.08;
+      cursorGlow.style.left = gx + 'px';
+      cursorGlow.style.top = gy + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document.querySelectorAll('a, button, .form__input, [data-tilt]').forEach((el) => {
+      el.addEventListener('mouseenter', () => cursorDrop.classList.add('is-hovering'));
+      el.addEventListener('mouseleave', () => cursorDrop.classList.remove('is-hovering'));
+    });
+  }
+
+  /* ── Magnetic buttons ── */
+  document.querySelectorAll('.btn--magnetic').forEach((btn) => {
+    if (isTouch) return;
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.15}px, ${y * 0.2}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+
+  /* ── Card tilt ── */
+  document.querySelectorAll('[data-tilt]').forEach((card) => {
+    if (isTouch) return;
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(600px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  /* ── Section fade on scroll ── */
+  const sections = document.querySelectorAll('.section');
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-active');
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+  sections.forEach((s) => sectionObserver.observe(s));
 
 })();
